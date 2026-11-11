@@ -7,7 +7,7 @@ use super::{ Tract, receiver::ReceiverInfo };
 /// WARNING: Contains async methods. 
 /// Use of `async fn` in public traits is discouraged as auto trait bounds cannot be specified.
 ///
-/// Intended for development of `cajal` and `phantom_limb`, not for public implementation.
+/// Intended for development of `brainstorm-lib` and `phantom_limb`, not for public implementation.
 /// Use at your own discretion.
 #[allow(async_fn_in_trait)]
 pub trait TractSender: Tract {
