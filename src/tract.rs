@@ -2,10 +2,12 @@
 pub mod sender;
 pub mod receiver;
 
+use brainstorm_id::TractID;
+
 pub trait Tract {
 
     /// Tract names should be unique for `TractSender` and `TractReceiver` pairs.
-    fn tract_name(&self) -> &str;
+    fn id(&self) -> &TractID;
 
     /// Address to which sender will send 
     /// and where the receiver will listen.

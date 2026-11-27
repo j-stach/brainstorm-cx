@@ -17,7 +17,7 @@ pub trait TractSender: Tract {
     /// use the async method `connect` to connect the socket.
     fn link(&mut self, report: ReceiverInfo) -> Result<(), TractError> {
 
-        if self.tract_name() == report.tract_name {
+        if *self.id() == report.id {
 
             let num_senders = self.num_fibers();
             let num_fibers = report.num_fibers;
@@ -33,9 +33,9 @@ pub trait TractSender: Tract {
             }
 
         } else {
-            return Err(TractError::NameMismatch(
-                self.tract_name().to_owned(),
-                report.tract_name.to_owned(),
+            return Err(TractError::IDMismatch(
+                self.id().clone(),
+                report.id.clone(),
             ))
         }
     }

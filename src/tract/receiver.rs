@@ -1,4 +1,6 @@
 
+use brainstorm_id::TractID;
+
 use std::net::SocketAddr;
 use super::Tract;
 
@@ -8,7 +10,7 @@ pub trait TractReceiver: Tract {
     /// Generate a ReceiverReport for use in tract connection.
     fn receiver_info(&self) -> ReceiverInfo {
         ReceiverInfo {
-            tract_name: self.tract_name().to_owned(),
+            id: self.id().clone(),
             address: self.address().clone(),
             num_fibers: self.num_fibers(),
         }
@@ -21,7 +23,7 @@ pub struct ReceiverInfo {
 
     /// The name of the Receiver (e.g., Input, Motor) 
     /// should correspond to the name of the Sender (e.g., Output, Sensor).
-    pub tract_name: String,
+    pub id: TractID,
 
     /// This is the port where the Receiver listens for firing signals.
     /// The signal source is responsible for targeting this socket.
