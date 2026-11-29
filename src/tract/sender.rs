@@ -2,6 +2,7 @@
 use crate::error::TractError;
 use super::{ Tract, receiver::ReceiverInfo };
 
+
 /// Represents a tract endpoint capable of sending impulses.
 ///
 /// WARNING: Contains async methods. 
@@ -23,20 +24,26 @@ pub trait TractSender: Tract {
             let num_fibers = report.num_fibers;
 
             if num_senders == num_fibers {
+
                 *self.address_mut() = report.address;
                 Ok(())
+
             } else {
-                return Err(TractError::FiberCountMismatch(
+
+                Err(TractError::FiberCountMismatch(
                     num_senders,
                     num_fibers
                 ))
             }
 
         } else {
-            return Err(TractError::IDMismatch(
-                self.id().clone(),
-                report.id.clone(),
-            ))
+
+            let error = brainstorm_id::error::BadTractID::Mismatch {
+                expected: self.id().clone(),
+                found: report.id.clone(),
+            };
+
+            Err(error.into())
         }
     }
 
